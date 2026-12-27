@@ -1,0 +1,13 @@
+{
+  "name": "BotArena: A Replayable Duel Arena",
+  "discipline": "game development",
+  "rules_summary": "Thirty seeded delivery orders, each requiring 1–5 capacity with a price ceiling of 8–28 points. Both bots begin with 24 capacity. A valid integer bid is above the 3 point unit cost, no higher than the ceiling, and requires enough capacity. Lowest valid bid wins; ties go to seat A. A winner spends order capacity and earns bid minus cost. Every sequence is played twice with seats swapped; higher combined total wins, equal totals draw.",
+  "bots": [
+    { "name": "Sprint", "strategy": "Low bids to win volume." },
+    { "name": "Marge", "strategy": "Bids near the ceiling to protect margin." },
+    { "name": "Taktik", "strategy": "Adapts bid pressure to capacity and orders left." },
+    { "name": "Zufall-fix", "strategy": "Seeded pseudo-random bids from seed and order index." }
+  ],
+  "screens": ["Arena", "Replay", "Leaderboard", "Version comparison", "Developer"],
+  "determinism_note": "Order generation and Zufall-fix use mulberry32 with integer seeds. The eight digit FNV-1a hash is calculated over the JSON encoding of the complete 60-entry duel log. Replaying identical bots and seed reproduces the same log and hash."
+}
